@@ -1,4 +1,24 @@
-# act runner
+# act runner - Windows Fork
+
+This is a Windows-compatible fork of the official [Gitea act_runner](https://gitea.com/gitea/act_runner).
+
+## Windows-Specific Fixes
+
+This fork includes the following fixes for Windows compatibility:
+
+### Fixed: Interactive Registration on Windows
+- **Issue**: The original act_runner would crash on Windows with UAC dialogs flashing and no interactive prompts appearing during registration
+- **Cause**: The code called `os.Getuid()` which is Unix/Linux-specific and doesn't exist on Windows
+- **Fix**: Added runtime OS detection to skip the root permission check on Windows platforms
+- **Impact**: Interactive registration (`./act_runner.exe register`) now works properly on Windows
+
+### Changes Made
+- Modified `internal/app/cmd/register.go` to check `runtime.GOOS` before calling `os.Getuid()`
+- No functional changes for Unix/Linux platforms - maintains original behavior
+
+---
+
+## Original Documentation
 
 Act runner is a runner for Gitea based on [Gitea fork](https://gitea.com/gitea/act) of [act](https://github.com/nektos/act).
 
