@@ -12,3 +12,7 @@ coverage.txt
 __debug_bin
 # gorelease binary folder
 dist
+
+# Claude Code
+.claude
+.clinerules
