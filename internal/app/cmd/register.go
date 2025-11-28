@@ -41,7 +41,7 @@ func runRegister(ctx context.Context, regArgs *registerArgs, configFile *string)
 			goruntime.GOARCH, goruntime.GOOS, ver.Version())
 
 		// runner always needs root permission
-		if os.Getuid() != 0 {
+		if goruntime.GOOS != "windows" && os.Getuid() != 0 {
 			// TODO: use a better way to check root permission
 			log.Warnf("Runner in user-mode.")
 		}
